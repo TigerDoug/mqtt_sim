@@ -80,6 +80,15 @@ PUBLIC_IP=$(aws ec2 describe-instances \
 echo -e "${GREEN}✓ Instance is running${NC}"
 echo -e "${GREEN}✓ Public IP: $PUBLIC_IP${NC}"
 
+# Allow SSH port
+echo -e "\n${YELLOW}Configuring security group for SSH (port 22)...${NC}"
+aws ec2 authorize-security-group-ingress \
+    --group-name default \
+    --protocol tcp \
+    --port 22 \
+    --cidr 0.0.0.0/0 \
+    --region $AWS_REGION 2>/dev/null || echo "Rule already exists or error (that's OK)"
+
 # Allow MQTT port
 echo -e "\n${YELLOW}Configuring security group for MQTT (port 1883)...${NC}"
 aws ec2 authorize-security-group-ingress \
