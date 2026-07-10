@@ -46,6 +46,8 @@ echo -e "${GREEN}✓ AMI ID: $AMI_ID${NC}"
 
 # Update user data script with repo URL
 REPO_URL=${REPO_URL:-"https://github.com/yourusername/mqtt_sim.git"}
+# Reset userdata script to ensure clean state
+git checkout ec2-userdata.sh 2>/dev/null || true
 sed -i "s|<REPO_URL>|$REPO_URL|g" ec2-userdata.sh
 
 # Launch instance
