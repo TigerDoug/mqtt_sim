@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+RUN pip install --no-cache-dir \
+    paho-mqtt==2.1.0 \
+    faker==20.0.0
+
+# Copy simulator script
+COPY simulator.py .
+
+# Run simulator
+CMD ["python", "simulator.py"]

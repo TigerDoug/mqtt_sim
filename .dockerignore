@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.local
+*.md
+README.md
+QUICKSTART.md
+deploy.sh
+cloudformation-template.yaml
+ecs-task-definition-*.json
+mosquitto/
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+venv
