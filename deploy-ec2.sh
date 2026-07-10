@@ -15,7 +15,7 @@ echo "========================================"
 
 # Configuration
 AWS_REGION=${AWS_REGION:-us-east-1}
-INSTANCE_TYPE=${INSTANCE_TYPE:-t2.micro}
+INSTANCE_TYPE=${INSTANCE_TYPE:-t3.small}
 KEY_NAME=${KEY_NAME:-}
 
 # Check prerequisites

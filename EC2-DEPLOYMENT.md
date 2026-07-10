@@ -22,7 +22,7 @@ chmod 400 mqtt-sim-key.pem
 
 ```bash
 # Set your repository URL (where you've pushed this code)
-export REPO_URL="https://github.com/yourusername/mqtt_sim.git"
+export REPO_URL="https://github.com/tigerdoug/mqtt_sim.git"
 export KEY_NAME="mqtt-sim-key"
 
 # Make script executable
@@ -33,7 +33,7 @@ chmod +x deploy-ec2.sh
 ```
 
 The script will:
-- Launch an EC2 instance (t2.micro - free tier eligible)
+- Launch an EC2 instance (t3.small)
 - Install Docker
 - Clone your repository
 - Start the MQTT broker and simulator
@@ -176,9 +176,9 @@ View logs in AWS Console:
 
 ## Cost
 
-- **t2.micro**: Free tier eligible (first 12 months, 750 hours/month)
+- **t3.small**: ~$0.0208/hour (~$15/month)
 - **Data transfer**: Minimal (just MQTT messages)
-- **Total**: ~$0 if within free tier
+- **Total**: ~$15-20/month
 
 ## Troubleshooting
 

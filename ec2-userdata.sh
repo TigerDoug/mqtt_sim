@@ -14,7 +14,7 @@ usermod -aG docker ec2-user
 
 echo "Cloning repository..."
 cd /home/ec2-user
-git clone <REPO_URL> mqtt_sim
+git clone https://github.com/tigerdoug/mqtt_sim.git mqtt_sim
 cd mqtt_sim
 
 echo "Starting MQTT simulator..."
