@@ -1,0 +1,7 @@
+# Default access level - deny all
+user default
+topic read UNS/#
+
+# Simulator user - internal, can publish to all topics
+user simulator
+topic readwrite #

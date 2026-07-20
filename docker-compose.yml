@@ -10,6 +10,9 @@ services:
     volumes:
       - mosquitto-data:/mosquitto/data
       - mosquitto-logs:/mosquitto/log
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./mosquitto_passwd:/mosquitto/config/passwd
+      - ./mosquitto_acl:/mosquitto/config/acl
     networks:
       - mqtt-network
     healthcheck:
@@ -27,6 +30,8 @@ services:
     environment:
       MQTT_BROKER: mosquitto
       MQTT_PORT: 1883
+      MQTT_USERNAME: simulator
+      MQTT_PASSWORD: tigermqtt
     depends_on:
       mosquitto:
         condition: service_healthy

@@ -11,6 +11,8 @@ fake = Faker()
 # MQTT Configuration
 MQTT_BROKER = os.getenv('MQTT_BROKER', 'localhost')
 MQTT_PORT = int(os.getenv('MQTT_PORT', '1883'))
+MQTT_USERNAME = os.getenv('MQTT_USERNAME', None)
+MQTT_PASSWORD = os.getenv('MQTT_PASSWORD', None)
 MQTT_CLIENT_ID = f"iiot-simulator-{fake.uuid4()[:8]}"
 
 # UNS Namespace Configuration
@@ -190,6 +192,10 @@ def main():
     client.on_connect = on_connect
     client.on_disconnect = on_disconnect
     client.on_publish = on_publish
+
+    # Set credentials if provided
+    if MQTT_USERNAME and MQTT_PASSWORD:
+        client.username_pw_set(MQTT_USERNAME, MQTT_PASSWORD)
 
     # Retry connection with exponential backoff
     max_retries = 10
