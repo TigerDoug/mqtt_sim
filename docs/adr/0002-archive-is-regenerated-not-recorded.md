@@ -1,0 +1,3 @@
+# Archive is independently regenerated, not recorded from the live feed
+
+The historical Archive (see CONTEXT.md) needs to represent years of history immediately, not accumulate it in real time. Rather than running a permanent process that records the live Data Feed's actual output from launch onward — which would take years to reach the depth tutorials need — the Archive is produced by running the same generation engine and parameters in batch, backdated. The hourly refresh job re-runs generation up to "now" so the seam between Archive and Data Feed stays small. This trades byte-for-byte continuity (archive and live are statistically matched, not identical) for immediate availability of deep history and no dependency on a recorder having been running since day one.
